@@ -3,7 +3,7 @@ description: Check if a backtest Sharpe is real or luck (PSR + Deflated Sharpe)
 argument-hint: path to a CSV of returns, and how many strategies you tried
 ---
 
-Use the quant-trading-formulas skill on: $ARGUMENTS
+Use the quant-formulas-trading skill on: $ARGUMENTS
 
 1. Load the returns (ask which column if unclear). Detect daily vs other frequency.
 2. Report Sharpe, Sortino, max drawdown, skew and kurtosis.

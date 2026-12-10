@@ -1,6 +1,6 @@
-# quant-trading-formulas: full library for chat AIs
+# quant-formulas-trading: full library for chat AIs
 
-Source: https://github.com/DipperPol/quant-trading-formulas (MIT)
+Source: https://github.com/DipperPol/quant-formulas-trading (MIT)
 
 You are given a tested Python library of quant trading formulas. When the user asks a trading/quant question, use these exact functions (copy them into your code tool, or reproduce the math step by step if you can't run code). Show numbers, name the formula, explain in plain words, and say what the model ignores. Never promise returns.
 
@@ -15,7 +15,7 @@ Use the `quantdesk` Python package instead of re-deriving formulas. Every functi
 1. Try `python -c "import quantdesk"`.
 2. If that fails, install it. Pick the first option that works:
    - the plugin root (two folders above this skill's base directory): `pip install -e <plugin_root>`;
-   - from GitHub: `pip install "git+https://github.com/DipperPol/quant-trading-formulas"`.
+   - from GitHub: `pip install "git+https://github.com/DipperPol/quant-formulas-trading"`.
 3. For market data, use `yfinance` (install it if missing) unless the user gives their own data.
 
 ## Which function for which question

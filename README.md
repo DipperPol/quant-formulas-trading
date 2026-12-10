@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.png" alt="quant-trading-formulas: the math Wall Street desks run on" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="quant-formulas-trading: the math Wall Street desks run on" width="100%"></p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/functions-49-111111?style=flat-square">
@@ -20,7 +20,7 @@ No black boxes, no frameworks. Just `numpy` and `scipy`. **Plug it into Claude C
 
 > **Fastest start (Claude Code):**
 > ```
-> /plugin install quant-trading-formulas --marketplace DipperPol/quant-trading-formulas
+> /plugin install quant-formulas-trading --marketplace DipperPol/quant-formulas-trading
 > ```
 > then type `/quant-report SPY TLT GLD`. The full setup guide for every AI is [below](#setup-guide-claude-code-grok-chatgpt-cursor-any-ai).
 
@@ -159,21 +159,21 @@ The chart above shows why risk parity exists. With equal dollar weights, stocks 
 **Option A: one command.** Paste this inside Claude Code (needs Claude Code 2.1.275+):
 
 ```
-/plugin install quant-trading-formulas --marketplace DipperPol/quant-trading-formulas
+/plugin install quant-formulas-trading --marketplace DipperPol/quant-formulas-trading
 ```
 
 On older versions, run these two lines instead:
 
 ```
-/plugin marketplace add DipperPol/quant-trading-formulas
-/plugin install quant-trading-formulas@quant-trading-formulas
+/plugin marketplace add DipperPol/quant-formulas-trading
+/plugin install quant-formulas-trading@quant-formulas-trading
 ```
 
 **What you get:**
 
 | | What it does |
 |---|---|
-| **Skill** `quant-trading-formulas` | Claude loads it by itself whenever you ask about sizing, options, risk, vol, execution, pairs or portfolios, and calls the tested functions instead of improvising |
+| **Skill** `quant-formulas-trading` | Claude loads it by itself whenever you ask about sizing, options, risk, vol, execution, pairs or portfolios, and calls the tested functions instead of improvising |
 | `/quant-report SPY TLT GLD` | Full risk report: Sharpe, Sortino, drawdown, VaR/CVaR, Parkinson + GARCH vol, momentum, risk-parity weights |
 | `/size-position NVDA` | Kelly, half-Kelly and vol-target sizing (also takes "win rate 55%, avg win 1.2R") |
 | `/backtest-check returns.csv 200` | Probabilistic and Deflated Sharpe: is your backtest real or luck after 200 tries? |
@@ -181,14 +181,14 @@ On older versions, run these two lines instead:
 **Option B: clone and open.** `CLAUDE.md` is read automatically.
 
 ```bash
-git clone https://github.com/DipperPol/quant-trading-formulas && cd quant-trading-formulas
+git clone https://github.com/DipperPol/quant-formulas-trading && cd quant-formulas-trading
 pip install -e ".[dev]" && pytest -q     # 42 passed
 claude
 ```
 
 ### 2 · Grok, ChatGPT, Gemini, Claude.ai (chat apps)
 
-1. Download [`ai/quant-trading-formulas.md`](ai/quant-trading-formulas.md). It is one 22 KB file with every formula and all the code.
+1. Download [`ai/quant-formulas-trading.md`](ai/quant-formulas-trading.md). It is one 22 KB file with every formula and all the code.
 2. Attach it to the chat, or add it to a **Project** or **Custom GPT** as knowledge.
 3. Paste [`ai/system-prompt.md`](ai/system-prompt.md) as custom instructions, or as your first message.
 4. Ask: *"Size a position in BTC with half-Kelly"* or *"Is a 2.1 Sharpe over 3 years with 50 strategies tried real?"*
@@ -200,7 +200,7 @@ Clone the repo and open it. [`AGENTS.md`](AGENTS.md) tells the agent to import f
 ### 4 · Plain Python
 
 ```bash
-pip install "git+https://github.com/DipperPol/quant-trading-formulas"
+pip install "git+https://github.com/DipperPol/quant-formulas-trading"
 ```
 
 ```python
@@ -212,17 +212,17 @@ risk.deflated_sharpe(my_returns, n_trials=200, sr_variance=0.002)
 ### Try these prompts
 
 ```
-Using quant-trading-formulas: pull 5y of SPY, QQQ, TLT, GLD. Compare equal-weight vs risk parity
+Using quant-formulas-trading: pull 5y of SPY, QQQ, TLT, GLD. Compare equal-weight vs risk parity
 (risk contributions, Sharpe, max drawdown). Then explain in plain English which one you'd trust and why.
 ```
 
 ```
-Using quant-trading-formulas: I want to sell 2M shares of a stock that trades 10M/day with 2% daily vol.
+Using quant-formulas-trading: I want to sell 2M shares of a stock that trades 10M/day with 2% daily vol.
 Show the square-root impact estimate and an Almgren-Chriss schedule over one day for low vs high risk aversion.
 ```
 
 ```
-Using quant-trading-formulas: find the hedge ratio, half-life and Hurst exponent for KO vs PEP over 3 years,
+Using quant-formulas-trading: find the hedge ratio, half-life and Hurst exponent for KO vs PEP over 3 years,
 plot the z-score, and tell me if this pair is worth trading.
 ```
 

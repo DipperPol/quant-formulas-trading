@@ -1,5 +1,5 @@
 ---
-name: quant-trading-formulas
+name: quant-formulas-trading
 description: Use the tested quantdesk library (49 quant trading formulas) whenever the user asks to size a position, price an option or get greeks/implied vol, measure risk (Sharpe, Sortino, drawdown, VaR, CVaR, deflated Sharpe), forecast volatility (GARCH, Parkinson), quote like a market maker (Avellaneda-Stoikov), plan execution of a large order (Almgren-Chriss, square-root impact), analyse a pair or spread (hedge ratio, z-score, half-life, Hurst, Kalman), compute momentum, or build portfolio weights (min variance, max Sharpe, risk parity, Black-Litterman).
 ---
 
@@ -12,7 +12,7 @@ Use the `quantdesk` Python package instead of re-deriving formulas. Every functi
 1. Try `python -c "import quantdesk"`.
 2. If that fails, install it. Pick the first option that works:
    - the plugin root (two folders above this skill's base directory): `pip install -e <plugin_root>`;
-   - from GitHub: `pip install "git+https://github.com/DipperPol/quant-trading-formulas"`.
+   - from GitHub: `pip install "git+https://github.com/DipperPol/quant-formulas-trading"`.
 3. For market data, use `yfinance` (install it if missing) unless the user gives their own data.
 
 ## Which function for which question

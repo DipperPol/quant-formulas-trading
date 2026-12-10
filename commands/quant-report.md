@@ -1,9 +1,9 @@
 ---
-description: Full quant risk report for one or more tickers using the quant-trading-formulas skill
+description: Full quant risk report for one or more tickers using the quant-formulas-trading skill
 argument-hint: TICKER [TICKER ...] (e.g. SPY TLT GLD)
 ---
 
-Use the quant-trading-formulas skill. For these tickers: $ARGUMENTS
+Use the quant-formulas-trading skill. For these tickers: $ARGUMENTS
 
 1. Download 5 years of daily adjusted closes (and OHLC for range vol) with yfinance.
 2. For each ticker report: annualised return, Sharpe, Sortino, max drawdown, Calmar, 95% VaR and CVaR, Parkinson vol, EWMA vol today, and a 20-day GARCH(1,1) vol forecast (fit omega/alpha/beta with a simple MLE; if that fails use 0.05/0.90 and the sample variance).
