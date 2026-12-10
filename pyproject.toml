@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "quantdesk"
+name = "quant-trading-formulas"
 version = "0.1.0"
 description = "The formulas Wall Street desks run on, in plain tested Python."
 readme = "README.md"

@@ -1,0 +1,11 @@
+{
+  "name": "quant-trading-formulas",
+  "owner": { "name": "DipperPol", "url": "https://github.com/DipperPol" },
+  "plugins": [
+    {
+      "name": "quant-trading-formulas",
+      "source": "./",
+      "description": "49 tested quant trading formulas as a skill + 3 slash commands."
+    }
+  ]
+}

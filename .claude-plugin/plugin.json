@@ -1,0 +1,10 @@
+{
+  "name": "quant-trading-formulas",
+  "version": "0.2.0",
+  "description": "49 tested quant trading formulas (Kelly, Black-Scholes, Avellaneda-Stoikov, Almgren-Chriss, Deflated Sharpe, risk parity) as a Claude Code skill plus /quant-report, /size-position and /backtest-check commands.",
+  "author": { "name": "DipperPol", "url": "https://github.com/DipperPol" },
+  "homepage": "https://github.com/DipperPol/quant-trading-formulas",
+  "repository": "https://github.com/DipperPol/quant-trading-formulas",
+  "license": "MIT",
+  "keywords": ["quant", "trading", "finance", "options", "risk", "market-making"]
+}

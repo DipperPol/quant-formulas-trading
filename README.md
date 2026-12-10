@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.png" alt="quant-formulas: the math Wall Street desks run on" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="quant-trading-formulas: the math Wall Street desks run on" width="100%"></p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/functions-49-111111?style=flat-square">
@@ -16,13 +16,13 @@ This repo puts those formulas in one place. Each one comes with:
 - **a plain Python function** you can read in 30 seconds;
 - **a test** that checks it against a textbook value or a simulation.
 
-No black boxes, no frameworks. Just `numpy` and `scipy`.
+No black boxes, no frameworks. Just `numpy` and `scipy`. **Plug it into Claude Code, Grok, ChatGPT, Cursor or any AI** and it stops guessing formulas and starts using tested ones.
 
-```bash
-git clone https://github.com/DipperPol/quant-formulas && cd quant-formulas
-pip install -e ".[dev]"
-pytest -q          # 42 passed
-```
+> **Fastest start (Claude Code):**
+> ```
+> /plugin install quant-trading-formulas --marketplace DipperPol/quant-trading-formulas
+> ```
+> then type `/quant-report SPY TLT GLD`. The full setup guide for every AI is [below](#setup-guide-claude-code-grok-chatgpt-cursor-any-ai).
 
 <p align="center"><img src="assets/desks.png" alt="one chart per desk" width="100%"></p>
 
@@ -152,18 +152,78 @@ The chart above shows why risk parity exists. With equal dollar weights, stocks 
 
 ---
 
-## Use it with Claude Code
+## Setup guide: Claude Code, Grok, ChatGPT, Cursor, any AI
 
-Open the repo in Claude Code and paste:
+### 1 · Claude Code (recommended: skill + 3 slash commands)
+
+**Option A: one command.** Paste this inside Claude Code (needs Claude Code 2.1.275+):
 
 ```
-Read every file in quantdesk/ and tests/. Then, using only these functions:
-1. Download 5 years of daily SPY and TLT prices (yfinance).
-2. Report Sharpe, Sortino, max drawdown, 95% VaR and CVaR for each.
-3. Size a 60/40 and a risk-parity portfolio, show both risk-contribution tables.
-4. Fit the OU half-life and Hurst exponent on the SPY/TLT log-price spread.
-5. Tell me in plain English what each number means and what you would NOT trust.
-Write it as a single script in examples/ and run it.
+/plugin install quant-trading-formulas --marketplace DipperPol/quant-trading-formulas
+```
+
+On older versions, run these two lines instead:
+
+```
+/plugin marketplace add DipperPol/quant-trading-formulas
+/plugin install quant-trading-formulas@quant-trading-formulas
+```
+
+**What you get:**
+
+| | What it does |
+|---|---|
+| **Skill** `quant-trading-formulas` | Claude loads it by itself whenever you ask about sizing, options, risk, vol, execution, pairs or portfolios, and calls the tested functions instead of improvising |
+| `/quant-report SPY TLT GLD` | Full risk report: Sharpe, Sortino, drawdown, VaR/CVaR, Parkinson + GARCH vol, momentum, risk-parity weights |
+| `/size-position NVDA` | Kelly, half-Kelly and vol-target sizing (also takes "win rate 55%, avg win 1.2R") |
+| `/backtest-check returns.csv 200` | Probabilistic and Deflated Sharpe: is your backtest real or luck after 200 tries? |
+
+**Option B: clone and open.** `CLAUDE.md` is read automatically.
+
+```bash
+git clone https://github.com/DipperPol/quant-trading-formulas && cd quant-trading-formulas
+pip install -e ".[dev]" && pytest -q     # 42 passed
+claude
+```
+
+### 2 · Grok, ChatGPT, Gemini, Claude.ai (chat apps)
+
+1. Download [`ai/quant-trading-formulas.md`](ai/quant-trading-formulas.md). It is one 22 KB file with every formula and all the code.
+2. Attach it to the chat, or add it to a **Project** or **Custom GPT** as knowledge.
+3. Paste [`ai/system-prompt.md`](ai/system-prompt.md) as custom instructions, or as your first message.
+4. Ask: *"Size a position in BTC with half-Kelly"* or *"Is a 2.1 Sharpe over 3 years with 50 strategies tried real?"*
+
+### 3 · Cursor, Codex, Windsurf, Copilot, any coding agent
+
+Clone the repo and open it. [`AGENTS.md`](AGENTS.md) tells the agent to import from `quantdesk` instead of rewriting formulas, and where the question → function map lives.
+
+### 4 · Plain Python
+
+```bash
+pip install "git+https://github.com/DipperPol/quant-trading-formulas"
+```
+
+```python
+from quantdesk import options, risk, portfolio
+options.bs_greeks(S=100, K=105, T=0.5, r=0.04, sigma=0.25)
+risk.deflated_sharpe(my_returns, n_trials=200, sr_variance=0.002)
+```
+
+### Try these prompts
+
+```
+Using quant-trading-formulas: pull 5y of SPY, QQQ, TLT, GLD. Compare equal-weight vs risk parity
+(risk contributions, Sharpe, max drawdown). Then explain in plain English which one you'd trust and why.
+```
+
+```
+Using quant-trading-formulas: I want to sell 2M shares of a stock that trades 10M/day with 2% daily vol.
+Show the square-root impact estimate and an Almgren-Chriss schedule over one day for low vs high risk aversion.
+```
+
+```
+Using quant-trading-formulas: find the hedge ratio, half-life and Hurst exponent for KO vs PEP over 3 years,
+plot the z-score, and tell me if this pair is worth trading.
 ```
 
 ## Sources
@@ -172,4 +232,4 @@ Kelly (1956) · Black & Scholes (1973), Merton (1973) · Cox, Ross & Rubinstein 
 
 ---
 
-<sub>Educational code. Not investment advice. Models are simplifications; real desks add costs, constraints and a lot of data cleaning. Regenerate the charts with `python examples/make_charts.py`.</sub>
+<sub>Educational code. Not investment advice. Models are simplifications; real desks add costs, constraints and a lot of data cleaning. Regenerate the charts with `python examples/make_charts.py` and the AI bundle with `python scripts/build_ai_bundle.py`.</sub>
